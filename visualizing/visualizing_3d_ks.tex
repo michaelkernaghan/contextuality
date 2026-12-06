@@ -1,0 +1,313 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,fancyhdr}
+\usepackage[T1]{fontenc}
+\graphicspath{{../idea/figures/}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\texttt{visualizing\_3d\_ks.pdf}}
+\fancyfoot[R]{\footnotesize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\footnotesize\texttt{visualizing\_3d\_ks.pdf}}\fancyfoot[R]{\footnotesize\thepage}}
+
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\makeatletter\let\primitiveinput\@@input\makeatother  % expandable, so a table row may start with \multicolumn
+\newcounter{fig}
+\newcommand{\fig}[3]{\refstepcounter{fig}\label{#1}%
+  \begin{center}\includegraphics[width=#2]{#1.pdf}\\[0.5em]
+  \parbox{0.9\textwidth}{\small\textbf{Figure \thefig.} #3}\end{center}}
+
+\title{Visualizing 3D Kochen--Specker}
+\author{Michael Kernaghan}
+\date{Draft, 6 December 2026 \quad\textperiodcentered\quad \texttt{visualizing\_3d\_ks.pdf}}
+
+\begin{document}
+\maketitle
+
+Kochen--Specker sets in three dimensions can be studied by drawing lines on a cube.  This note
+sets out that way of working in seven steps, one picture to a step.  It contains no theorem and
+no new result; it ends with a conjecture.  The ray counts of Sections 3, 5 and~7 and the table of
+Section~5 are checked by a program named at the end.  The results quoted in Section~7 are
+taken from the papers listed there and are not checked here.
+
+\section{A ray is a point on a cube}
+
+A ray is a straight line through a fixed point $O$.  It has a direction but no length and no
+sense: the line through $O$ pointing north-east is the same ray as the line pointing south-west.
+
+Put $O$ at the centre of a cube.  Every ray leaves the cube at two points, $P$ and the point
+$P'$ directly opposite, and either names the ray.  So a set of rays, which is hard to draw,
+becomes a set of points on the surface of a cube, which is easy to draw.
+
+\fig{fig1_ray}{0.36\textwidth}{A ray through the centre $O$ of a cube leaves it at $P$ and at the
+opposite point $P'$.  Either point names the ray.}
+
+A sphere would serve as well, but the cube has an advantage.  Let its edges run along three
+perpendicular axes and let it reach from $-x$ to $x$ on each.  Then the coordinates of $P$ are
+three numbers of which the largest is exactly $x$ in size, and they can be read off the face on
+which $P$ lies.  A ray is a triple of numbers taken up to a common factor: $(1,0,1)$ and
+$(x,0,x)$ are the same ray.
+
+\section{The rule}
+
+Three mutually orthogonal rays, such as the three axes, form a \emph{triad}.  The rule is:
+
+\begin{quote}
+In every triad exactly one ray is \emph{colored}.  Two orthogonal rays are never both colored.
+\end{quote}
+
+\fig{fig2_rule}{0.36\textwidth}{A triad: the three axes.  One ray is colored (filled point) and
+two are not (open points).  The point $(0,\bar1,0)$ names the same ray as $(0,1,0)$; a bar is a
+minus sign.}
+
+A ray that is not colored is \emph{uncolored}.  To \emph{color a set} of rays is to decide, for
+every ray in it, whether it is colored or uncolored, in agreement with the rule.  For a finite
+set the rule is applied to the orthogonal pairs and the triads found within the set, and to no
+others.
+
+The rule is a prediction of quantum mechanics.  For a particle of spin one, the squares of the
+spin along three mutually orthogonal directions can be measured together.  Each is 0 or~1 (in
+units of $\hbar^2$) and the three add up to~2, so exactly one is~0, and that direction is the
+one colored.  If the particle carried these values before the measurement, and the value along
+a direction did not depend on which other two directions were measured with it, then every ray
+in space would be colored or uncolored once and for all, in agreement with the rule.
+
+Kochen and Specker showed in 1967 that this cannot be done, and that one need not try every
+ray in space: there are finite sets of rays that cannot be colored.  Such a set is
+\emph{uncolorable}, or a \emph{Kochen--Specker set}.  Theirs had 117 rays.  The smallest one
+known in three dimensions has 31.  What such a set excludes is exactly this: values that are
+fixed beforehand, that do not depend on what else is measured, \emph{and} that obey the
+rule, which is what quantum mechanics predicts for each triad measured.
+
+\section{The points form a grid}
+
+Peres drew his set of 33 rays as points on a cube, and he drew the 31 rays of Conway and Kochen
+the same way.  In both drawings the points lie where five lines in one direction cross five
+lines in the other.  In the first the lines sit at $0$, $\pm1$ and $\pm\sqrt2$; in the second
+at $0$, $\pm1$ and~$\pm2$.
+
+\fig{fig3_face}{0.6\textwidth}{One face of the cube, seen square-on: the face on which the third
+coordinate equals~$x$.  The lines sit at $0$, $\pm1$, $\pm x$.  Five of the 25 crossings
+are named.  The points \textit{a}, \textit{d} and \textit{e} name rays that can also be
+written without~$x$, because a common factor does not matter.}
+
+The two sets are built on \emph{the same grid},
+except for the position of one pair of lines.  Write that position as~$x$, and take $x>1$
+until Section~7, so that the lines at $\pm x$ are the rim of the face and those at $\pm1$ lie
+inside it.  The numbers
+$0,\pm1,\pm x$ at which the lines sit are the \emph{coordinate values}.  A triple of coordinate
+values, not all zero, such as $(x,1,\bar1)$, is a \emph{coordinate triple}.  It names a ray,
+and the \emph{grid} is the set of rays so named.  Counting opposite points once, the crossings
+on the six faces are 49 rays, and they are all the rays of the grid.  The 49 are written as the
+same triples for every $x>1$: the triples are expressions in~$x$, and it is the expressions
+that stay the same.  (At $x=1$ the inner lines fall on the rim, more triples name the same ray,
+and only 13 rays remain.)
+
+\section{Orthogonality depends on where the lines sit}
+
+The triples do not change with $x$.  What changes is which rays are orthogonal.  Two rays with
+real coordinates are orthogonal when the products of their coordinates add up to zero.  Take
+$(x,1,1)$ and $(x,\bar1,\bar1)$:
+\[
+(x,1,1)\cdot(x,\bar1,\bar1)=x^2-1-1=x^2-2 .
+\]
+These two rays are orthogonal when $x=\sqrt2$, and at no other position.
+Take instead $(1,\bar1,1)$ and $(x,1,\bar1)$:
+\[
+(1,\bar1,1)\cdot(x,1,\bar1)=x-1-1=x-2 .
+\]
+These are orthogonal when $x=2$ and not otherwise.
+
+\fig{fig4_slide}{0.92\textwidth}{One face (first coordinate equal to $x$) for three positions of the
+inner lines.  Squares: the rays $(x,1,1)$ and $(x,\bar1,\bar1)$.  Triangles: the rays
+$(1,\bar1,1)$, at the corner, and $(x,1,\bar1)$.  The squares are orthogonal only in the first
+panel and the triangles only in the third.  At $x=\sqrt3$ neither pair is.}
+
+\emph{The picture shows where the rays are; it does not show which are orthogonal.}  Nothing
+visible in Figure~\ref{fig4_slide} distinguishes the first panel from the second, and
+orthogonality has to be computed, as above.  The picture's service is a different one.  It
+shows that all the orthogonalities depend on a single quantity, the position $x$ of a line,
+and it invites us to slide that line and watch what happens.
+
+Some pairs are orthogonal wherever the line sits, for instance the three axes.  Others, like
+the two above, are orthogonal at one special position only.  The rule bears only on orthogonal
+rays, so the grid is harder to color at the special positions than elsewhere.
+
+\section{Enough orthogonal pairs leave no way to color}
+
+At $x=\sqrt2$ the 49 rays have enough orthogonal pairs that the rule cannot be obeyed.  The 33
+rays of Peres already suffice.  They are the 49 with two kinds of coordinate triple left out:
+those like $(1,1,1)$ and those like $(1,x,x)$.  Among the 33 there are 72 orthogonal pairs and
+16 triads.
+
+The argument uses the rule in two ways.  When a ray is colored, every ray orthogonal to it is
+uncolored.  When two rays of a triad are uncolored, the third is colored.  Here is the whole
+argument; in it $x$ stands for $\sqrt2$.
+
+{\small
+\begin{center}
+\begin{tabular}{@{}r@{\quad}l@{\quad}>{\raggedright\arraybackslash}p{4.9cm}@{\quad}>{\raggedright\arraybackslash}p{7.3cm}@{}}
+\toprule
+ & Colored & Why & Rays it leaves uncolored \\
+\midrule
+\primitiveinput ../idea/forcing_table.tex
+\bottomrule
+\end{tabular}
+\end{center}
+}
+
+One of the three axes must be colored; say $(0,0,1)$.  That leaves uncolored the eight rays
+whose third coordinate is~0 (Figure~\ref{fig5_forcing}a).  Two further choices are then made,
+and after each the rule forces more rays, until seven are colored.  At that point the triad
+$(1,\bar x,1)$, $(1,0,\bar1)$, $(1,x,1)$ has all three of its rays uncolored, which the rule
+forbids (Figure~\ref{fig5_forcing}b).  The choices not followed in the table are mirror images
+of the ones that are: the 33 rays are unchanged when the coordinates are permuted or their
+signs reversed.  This use of the symmetry is Peres's.
+
+\fig{fig5_forcing}{0.84\textwidth}{The 33 rays of Peres on the cube with lines at $0,\pm1,\pm\sqrt2$.
+Black: colored, numbered as in the table.  Grey: uncolored.  White: not yet decided.  In (b) the
+three ringed rays form a triad and all are uncolored.  A ray on an edge between two visible faces
+appears twice.}
+
+The table was found by a program, and a second routine replays every row from the coordinates
+alone.  The same program confirms that all 33 rays are needed: delete any one, and the
+remaining 32 can be colored.  That says this set has no ray to spare.  It does not say that
+33 is the fewest a Kochen--Specker set can have, at this position or any other.
+
+\section{The question}
+
+We now have a machine with one dial.  Turn the dial $x$ and the 49 triples stay fixed while the
+orthogonalities come and go.  At $x=\sqrt2$ the grid holds the 33 rays of Peres, at $x=2$ the
+31 rays of Conway and Kochen, and at $x=\sqrt3$ all 49 rays can be colored.
+
+\fig{fig6_triptych}{0.84\textwidth}{The same grid at three positions.  Filled points: the 33 rays of
+Peres at $x=\sqrt2$ and the 31 rays of Conway and Kochen at $x=2$.  At $x=\sqrt3$ all 49 rays can
+be colored.}
+
+The question is:
+
+\begin{quote}
+For which positions of the lines can the grid not be colored, and how few of its rays are then
+needed?
+\end{quote}
+
+\section{The ladder and the conjecture}
+
+Nothing confines the question to this grid.  More lines can be drawn, and the positions may be
+complex numbers, although the cube can then no longer be drawn.  A ray with complex coordinates
+is a triple of complex numbers, not all zero, taken up to a nonzero complex factor, and two
+such rays $u$, $v$ are orthogonal when $\bar u_1v_1+\bar u_2v_2+\bar u_3v_3=0$.  The rule is
+unchanged.
+
+Fix the three axes.  Let $V$ be a finite set of nonzero numbers, real or complex, that contains
+$-v$ with every~$v$.  A coordinate triple takes its coordinates from $V$ and~$0$, and the grid
+of $V$ is the set of rays so named.  Leaving out $0$ and counting a value and its negative as
+one, $V$ has $k=\tfrac12|V|$ \emph{positions}.  A position is a pair $\pm v$, drawn as a pair
+of lines when $v$ is real; the grid of Section~3 has two positions, $1$ and~$x$, and five
+coordinate values.  A common factor does not change a ray, so one
+position can be taken to be~$1$.  The grids with $k$ positions form the
+\emph{$k$-th rung}.  A rung is a class of grids, not of sets of rays: a set that lies on one
+rung lies on every higher one.
+
+\fig{fig7_ladder}{0.84\textwidth}{Three rungs.  One face of each cube is shown, with lines at the
+coordinate values; the number of rays is that of the grid.  On the first two rungs the points
+where the lines cross are all the rays of the grid.  On the third they are 109 of the 145.}
+
+On the first rung there is one grid, with 13 rays.  On the second the grids are the family of
+Section~3 with $x$ now any complex number other than $0$ and~$\pm1$; they have in general 49
+rays.  On the third a grid has in general 145 rays, and the drawing is no
+longer the whole of it: the ray $(1,x,0)$ leaves the cube that reaches to~$y$ at
+$(y/x,\,y,\,0)$, which is in general not a point where lines cross.
+
+Two facts make the rungs a ladder.  First, the grids are nested: if $V$ is part of $V'$, the
+grid of $V$ is part of the grid of $V'$, and a set of rays that cannot be colored is a
+Kochen--Specker set wherever it lies.  Every grid is part of grids on the next rung, since a
+further position can always be added.  Second, every finite set of rays lies on some grid: take as
+$V$ all the coordinates of its rays, with their negatives.
+
+For $k\ge2$ write $m(k)$ for the fewest rays of a Kochen--Specker set on any grid of the $k$-th
+rung.  (The first rung holds none.)  The grid with lines at $0,\pm1,\pm2$ holds the 31 rays of
+Conway and Kochen, so $m(2)\le31$, and by the first fact $m$ cannot rise as $k$ grows.  By the
+second, the fewest rays of any Kochen--Specker set in three dimensions, real or complex, is the
+least value that $m$ takes.
+
+\begin{quote}
+\textbf{Conjecture (the ladder).}  Adding lines never helps: $m(k)=31$ for every $k\ge2$.
+\end{quote}
+
+By the two facts this says exactly that no Kochen--Specker set in three dimensions has fewer
+than 31 rays.  That conjecture is not new (it is stated by Trandafir and Cabello), and the
+ladder adds no argument for it.  It is a way of ordering the search.  What is known is this.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Rung & Fewest rays of a Kochen--Specker set \\
+\midrule
+1 & none exists: the 13 rays can be colored \\
+2 & 31: no grid of this rung, real or complex, holds a smaller set \\
+3, real positions & 31, in the same sense \\
+3, complex positions & not known \\
+4 and above & not known \\
+any rung & at least 24, and at least 25 if the rays are real \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first three rows are results reported in the paper listed below; the last is from exhaustive
+computer searches that make no use of grids.
+
+(On most grids of the second and third rungs there is no Kochen--Specker set at all; the entry
+is the least over the rung.)
+
+The ladder is finite for this purpose.  Scale each ray of a set of $n$ rays so that one of its
+coordinates is~$1$.  Its other two coordinates add at most two positions, so the set lies on a
+grid with at most $2n+1$ positions.  A set of 30 rays or fewer therefore lies on the
+61st rung, and the conjecture is the single statement $m(61)=31$.
+
+The table is evidence for the conjecture and not an argument.  Nothing known carries a lower
+bound from one rung to the next, and each rung has more free positions than the last.
+
+\subsection*{Credit}
+
+The idea of drawing the rays on the faces of a cube was given to Peres by Roger Penrose.  Peres
+says so in a letter of 1996 that Trandafir and Cabello reproduce.  Both drawings were published
+in Peres's book: Fig.~7.2 for his own 33 rays, with lines at $0,\pm1,\pm\sqrt2$, and Plate~II
+for the rays of Conway and Kochen, with lines at $0,\pm1,\pm2$; each caption refers the reader
+to the other.  The set of 31 rays is due to Conway and Kochen and is reported there.  The link
+between the two drawings is also Peres's: in the same letter he relates that he came to his 33
+rays by replacing a coordinate~$2$ of the cubic lattice with~$\sqrt2$.  What is added here is
+to let that position vary, and the question that follows from doing so.
+
+\subsection*{Sources}
+\sloppy
+
+S.~Kochen and E.~P.~Specker, ``The problem of hidden variables in quantum mechanics,''
+\textit{J. Math. Mech.} \textbf{17}, 59--87 (1967).
+
+A.~Peres, ``Two simple proofs of the Kochen--Specker theorem,'' \textit{J. Phys. A: Math. Gen.}
+\textbf{24}, L175--L178 (1991), for the 33 rays.
+
+A.~Peres, \textit{Quantum Theory: Concepts and Methods} (Kluwer, 1993), pp.~197--198, Fig.~7.2
+and Plate~II (p.~114), for the two cube drawings and the 31 rays of Conway and Kochen.
+
+M.~Kirchweger, T.~Peitl and S.~Szeider, \textit{Proc.\ IJCAI-23}, pp.~1944--1953; Z.~Li,
+C.~Bright and V.~Ganesh, \textit{Proc.\ IJCAI-24}, pp.~1898--1906, for the lower bound 24;
+Z.~Li and V.~Ganesh, arXiv:2611.35799 (2026), for the lower bound 25 for real rays.
+
+S.~Trandafir and A.~Cabello, \textit{Phys.\ Rev.\ A} \textbf{111}, 052204 (2025),
+arXiv:2501.11640, for the conjecture that 31 is the minimum; Appendix~F of the first arXiv
+version reproduces the letter of A.~Peres, 16 February 1996.
+
+M.~Kernaghan, ``The Algebraic Landscape of Kochen--Specker Sets in Dimension Three,''
+arXiv:2603.16988, for the first three rows of the table in Section~7.
+
+The program \texttt{ks\_idea\_forcing.py}, at
+\texttt{github.com/michaelkernaghan/contextuality}, checks the ray counts 13, 49 and 145, the
+counts of Section~5, the table there, and that the 49 rays can be colored at $x=\sqrt3$.  The
+program \texttt{ks\_v12\_prolegomena\_checks.py}, in the same place, checks the 109 crossings
+of Figure~\ref{fig7_ladder}.
+
+\end{document}

@@ -1,0 +1,130 @@
+Peer Review: prolegomena_review_bundle.tex
+Date: 2026-12-06 07:49:51
+Reviewer: Codex (gpt-6-astra, reasoning high, CLI v0.153.4)
+Elapsed: 237.8s
+Tokens: 69,580 tokens used
+---
+
+1. **ERROR — “A ray is a straight line through a fixed point \(O\)” and “the positions may be complex numbers.”**  
+   The first definition describes a real projective ray. It does not cover the complex rays introduced in Section 7. Define a ray as a one-dimensional subspace of \(\mathbb F^3\), where \(\mathbb F=\mathbb R\) or \(\mathbb C\): nonzero vectors represent the same ray precisely when they differ by a **nonzero scalar in \(\mathbb F\)**. For complex rays, specify
+   \[
+   [u]\perp[v]\iff u^\dagger v=\sum_j\overline{u_j}v_j=0.
+   \]
+   The cube represents the real case only. Merely saying that the complex cube cannot be drawn does not supply the missing definition.
+
+2. **SUGGESTION — “Three mutually orthogonal rays … form a triad”; “To color a set …”; “the rule is applied to … pairs and … triads found within the set.”**  
+   These definitions are consistent once orthogonality is defined correctly. A compact mathematical statement would remove possible uncertainty:
+   \[
+   c:S\to\{0,1\},\qquad
+   c(r)+c(s)\le1\ \text{if }r\perp s,\qquad
+   \sum_{r\in T}c(r)=1\ \text{for every triad }T\subseteq S.
+   \]
+   Here \(1\) means colored. The pair condition is essential: within a finite set, an orthogonal pair need not have its completing ray present. State that the note uses this convention rather than requiring every pair to belong to a listed complete context; both conventions occur in the literature. [Li–Bright–Ganesh, §1.1](https://arxiv.org/html/2306.13319)
+
+3. **ERROR — “Its members, with \(0\), are the coordinate values” followed by “\(V\) has \(k=\tfrac12|V|\) coordinate values.”**  
+   “Coordinate value” changes meaning. There are \(2k+1\) actual allowed values, including zero, and \(k\) **nonzero sign pairs**. Count sign pairs when defining a rung. A coordinate triple is otherwise well defined: an ordered triple from \((V\cup\{0\})^3\), excluding the zero triple. Define
+   \[
+   G(V)=\{[v]:v\in(V\cup\{0\})^3\setminus\{0\}\}.
+   \]
+   This also makes clear that duplicate representatives are removed by arbitrary proportionality, not merely by identifying opposite triples.
+
+4. **GAP — “The grids with \(k\) coordinate values form the \(k\)-th rung.”**  
+   Specify one common orthonormal coordinate basis. Also explain that a rung classifies generating alphabets, not an intrinsic complexity of a KS configuration. Changing representatives or basis changes the alphabet required, and a set lying on one rung also lies on higher rungs. There is no circularity, but “dividing [the conjecture] into steps” should not suggest a disjoint classification of KS sets.
+
+5. **GAP — “These two rays are orthogonal when … \(\sqrt2\), and at no other position”; “the crossings … are 49 rays.”**  
+   Sections 1–6 need the explicit convention \(x>1\), with \(x=1\) treated as a boundary degeneration. Without it, the first orthogonality equation also vanishes at \(x=-\sqrt2\), and the description of the cube’s rim and inner lines is not generally applicable.
+
+   The generic counts are consistent. For two sign pairs, the 62 nonzero triples modulo sign lose 13 further duplicates, leaving 49 rays. For three generic sign pairs, \(171-26=145\); the face crossings give 109. Explain that “the same triples” means the same **symbolic expressions**, not unchanged numerical coordinates or rays.
+
+6. **GAP — “Every grid is part of grids on the next rung, since a further value can always be added”; “take as \(V\) all the coordinates … with their negatives.”**  
+   Both underlying facts are correct, with minor repairs. To increase the rung by one, add a new pair \(\{a,-a\}\), with \(a\ne0\) and neither member already present. For universality, choose one nonzero representative of each ray in a common orthonormal basis, collect its **nonzero** coordinates, and adjoin their negatives. This yields finite, negation-closed \(V\). No closure under conjugation is necessary, even over \(\mathbb C\).
+
+   Inclusion \(V\subseteq V'\) gives \(G(V)\subseteq G(V')\), and an uncolorable subset remains uncolorable in the larger grid.
+
+7. **GAP — “Write \(m(k)\) for the fewest rays … on any grid of the \(k\)-th rung.”**  
+   Define the empty case. There is no such minimum at \(k=1\). Set \(m(1)=+\infty\), or restrict \(m\) to \(k\ge2\). Individual colorable grids contribute no candidate to the minimum; they do not invalidate a minimum taken over the whole rung.
+
+   For every \(k\ge2\), candidates exist because the Conway–Kochen grid can be extended by additional sign pairs. Consequently,
+   \[
+   m(k+1)\le m(k)\le31.
+   \]
+   Universality then gives
+   \[
+   N_{\min}=\min_{k\ge2}m(k).
+   \]
+   This is an attained minimum of integer cardinalities, not merely an asymptotic infimum.
+
+8. **SUGGESTION — “By the two facts this says exactly that no Kochen–Specker set … has fewer than 31 rays.”**  
+   After those repairs, the equivalence is correct, provided “three dimensions” includes complex rays throughout. The known 31-ray example supplies the upper bound; universality supplies the converse implication.
+
+   The conjecture is **not vacuous**. One uncolorable configuration of at most 30 distinct rays would refute it. The ladder statement is nevertheless a logically equivalent reformulation of the ordinary minimality conjecture. It provides an organization for restricted searches; it supplies no additional obstruction or proof principle by itself.
+
+9. **ERROR — “There are infinitely many rungs. A proof along the ladder would need such a step.”**  
+   An induction or transfer principle between successive rungs is not necessary. There is already an elementary bound on the rung needed for a counterexample.
+
+   Normalize each of \(n\) ray representatives so that one nonzero coordinate equals \(1\). Across all representatives there are at most \(1+2n\) nonzero coordinate values before adjoining negatives, hence at most \(1+2n\) sign pairs afterward. Thus every counterexample with \(n\le30\) lies on some rung \(k\le61\), and can be embedded in a grid on rung 61.
+
+   Therefore proving \(m(61)=31\) would suffice. This does not make the continuous parameter problem easy, but it removes the claimed necessity of dealing separately with infinitely many rungs.
+
+10. **ERROR — Table row: “2 — 31, for every real or complex position of the line.”**  
+    This confuses a minimum over a family with a minimum at every parameter. At \(x=\sqrt3\), no KS subset exists, as the note itself says. At \(x=\sqrt2\), the cited paper reports minimum 33 for the entire 49-ray grid.
+
+    Replace the row with: **“Minimum over all second-rung grids: 31; no such grid contains a KS set with fewer than 31 rays.”** This is the result reported by Theorem 8 of the cited paper. [Kernaghan, §3](https://arxiv.org/html/2603.16988v10)
+
+11. **UNVERIFIED — The remaining rows of “What is known.”**  
+    Their verification status should be distinguished:
+    
+    - **Rung 1:** confirmed by independent enumeration and coloring of the 13 rays.
+    - **Rung 3, real:** the cited paper’s Theorem 9 reports the asserted minimum over the family. This does not say that every individual grid has minimum 31.
+    - **Rung 3, complex; rung 4 and above:** I found no general minimum in the sources checked. “Not known” is consistent with them, but a literature check cannot certify the absence of another result.
+    
+    I checked that the cited paper reports the classification results; I have not independently audited its exhaustive classifications or certificates. Identify the author and cite a specific version and theorem numbers. [Kernaghan, §§3–4](https://arxiv.org/html/2603.16988v10)
+
+12. **SUGGESTION — “At least 24, and at least 25 if the rays are real.”**  
+    These bounds match the cited literature. Kirchweger–Peitl–Szeider establish 24 for real systems; Li–Bright–Ganesh explicitly extend the bound to complex systems. The latter extension matters here. [Kirchweger–Peitl–Szeider](https://ijcai.org/proceedings/2023/216), [Li–Bright–Ganesh, §8.2](https://arxiv.org/html/2306.13319)
+
+    The November 2026 Li–Ganesh preprint reports the real lower bound 25. Cite it as a reported computer-assisted result; I have not rerun its certificate pipeline. Do not extend 25 to complex rays. [Li–Ganesh](https://arxiv.org/html/2611.35799v1)
+
+13. **GAP — “The rule is a prediction of quantum mechanics”; “What such a set excludes is exactly this: values that are fixed beforehand and do not depend on what else is measured.”**  
+    The spin-one justification is correct for real spatial directions. For an orthogonal triple, the squared spin components commute, have outcomes \(0,\hbar^2\), and sum to \(2\hbar^2I\). Thus their joint outcomes contain exactly one zero.
+
+    Quantum mechanics supplies these constraints **within each measurement context**. A simultaneous assignment across incompatible contexts is the additional hidden-variable hypothesis. The exclusion sentence should explicitly include agreement with the quantum spectral and functional constraints. Arbitrary fixed, context-independent assignments certainly exist; they fail those constraints.
+
+    For complex rays, replace the spatial spin-direction explanation by rank-one projectors \(P_r\), with \(\sum_{r\in T}P_r=I\). Not every complex ray is the zero-spin state associated with a real spatial direction.
+
+14. **SUGGESTION — Section 5: “The argument uses the rule in two ways” and the seven forcing rows.**  
+    The two inference rules, together with the stated case splits, suffice. I independently checked every listed orthogonality, every forcing triad, and the terminal triad. No invalid inference appeared. Rows 3, 6 and 7 respectively leave
+    \[
+    (1,-x,1),\quad(1,x,1),\quad(1,0,-1)
+    \]
+    uncolored, and these are mutually orthogonal at \(x=\sqrt2\).
+
+    The two inference rules alone are not a complete decision procedure for arbitrary instances; here the branching makes the argument exhaustive. Retain the case splits rather than compressing them into unspecified “choices.”
+
+15. **SUGGESTION — “The choices not followed in the table are mirror images …”; the four symmetry rows.**  
+    The supplied maps justify the reductions. In particular, \((a,b,c)\mapsto(-b,-a,c)\) exchanges the final two branches while fixing the preceding chosen rays projectively; \((a,b,c)\mapsto(-a,-b,c)\) exchanges the preceding branches while fixing the chosen axis. The remaining maps take the chosen axis to the other axes.
+
+    General invariance under signed permutations would not alone establish this: the relevant earlier choices must be preserved. The table supplies that missing detail. Say “related by the displayed signed coordinate permutations,” rather than loosely calling all cases mirror images.
+
+16. **SUGGESTION — “Among the 33 there are 72 orthogonal pairs and 16 triads”; “all 33 rays are needed.”**  
+    Independent exact enumeration confirms the counts. Independent coloring checks also confirm uncolorability and colorability after each single-ray deletion.
+
+    State explicitly that this establishes **inclusion-minimality of this particular set**, not minimum cardinality among all KS sets. Also define “those like” as all coordinate permutations and independent sign choices: the excluded families contain four and twelve rays respectively.
+
+17. **SUGGESTION — “The representation is due to Peres”; the coordinate alphabets and Conway–Kochen attribution.**  
+    The cited book supports both coordinate claims: Conway–Kochen’s 31 rays have representatives in \(\{0,\pm1,\pm2\}^3\), and Peres’s 33 in \(\{0,\pm1,\pm\sqrt2\}^3\). It attributes the 31-ray construction to Conway and Kochen. Figure 7.2 and Plate II do cross-reference one another, and the book uses the stated symmetry method. I found no attribution error in these particulars. This verifies the cited source, rather than establishing exhaustive historical priority for every cube representation. [Peres, pp. 114 and 197–199](https://faculty.washington.edu/seattle/physics441/interpretations/Peres.pdf)
+
+    The sentence “That conjecture is not new” should cite an explicit prior statement: Trandafir and Cabello conjecture minimum 31. [Trandafir–Cabello](https://arxiv.org/abs/2501.11640)
+
+18. **GAP — “The grid is harder to color at the special positions than elsewhere.”**  
+    Extra orthogonality constraints can only remove admissible colorings **when the same distinct symbolic vertices remain available for comparison**. This needs qualification at parameter values where rays coalesce. Nor does having more orthogonal pairs by itself imply uncolorability. Replace “harder” with the precise claim that additional constraints restrict the possible assignments, away from identifications of rays.
+
+19. **UNVERIFIED — “Every count stated below is checked by a short program, and everything else is taken from the sources listed at the end.”**  
+    This blanket assurance is unsupported by the supplied material. A named program is not an accessible verification record, and the universal rung classifications require substantially more than checking counts. Provide a versioned program location and distinguish independently replayable finite checks from results cited from another paper. My checks of Section 5 do not verify the author’s program or the broader classifications.
+
+20. **SUGGESTION — Opening and closing rhetorical passages.**  
+    Cut “Its purpose is to be cited,” “Everything else rests on this observation,” “The question asks itself,” and the final “window” sentence. Shorten the dial metaphor to one sentence. The space is better used for the complex-ray definition, the empty-minimum convention, and the corrected quantifier in the table.
+
+    A physics graduate student principally needs explanations of why the finite-set pair rule is independent of the triad rule, why branch symmetries preserve earlier choices, and why complex rays require a projector formulation. These are conceptual steps, not matters of presentation.
+
+**Verdict: sound with corrections.** The finite coloring argument is valid, and the two ladder facts support the claimed equivalence once the definitions and empty case are repaired. The conjecture is substantive and refutable, but the ladder is an equivalent reformulation rather than an additional minimality argument. The table contains a false universal statement, the extension to complex coordinates lacks essential definitions, and the discussion overstates the need for an infinite ladder argument. The recent classification and lower-bound claims are traceable to the cited papers, although their computational proofs have not been independently audited here.

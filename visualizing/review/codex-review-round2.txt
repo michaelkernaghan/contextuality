@@ -1,0 +1,144 @@
+Peer Review: review_bundle_round2.tex
+Date: 2026-12-06 09:18:21
+Reviewer: Codex (gpt-6-astra, reasoning high, CLI v0.153.4)
+Elapsed: 240.5s
+Tokens: 96,734 tokens used
+---
+
+1. **SUGGESTION — “A ray is a straight line through a fixed point \(O\).”**  
+   This defines a **real projective ray**, consistently with identifying opposite directions. Say explicitly that Sections 1–6 concern real rays. The complex definition in Section 7 is correct, but describes a one-dimensional complex subspace, not an unoriented line in physical three-space. In Section 1, “up to a common factor” should read “up to a **nonzero** common factor.” Neither definition is circular.
+
+2. **SUGGESTION — “Three mutually orthogonal rays … form a triad”; “To color a set …”**  
+   These definitions and the two-part rule are mathematically consistent. A compact formulation would remove any residual ambiguity:
+   \[
+   c:S\to\{0,1\},\qquad
+   c(u)+c(v)\leq1\quad(u\perp v),\qquad
+   c(u)+c(v)+c(w)=1
+   \]
+   for every triad contained in \(S\), with \(1\) meaning coloured. The pair condition is essential when an orthogonal pair’s completing ray is absent. “Uncoloured” means assigned \(0\); it must remain distinct from “not yet decided,” as the caption already distinguishes.
+
+3. **ERROR — “\(V\) has \(k=\tfrac12|V|\) coordinate values.”**  
+   “Coordinate value” changes meaning. In Section 3, \(0,1,-1,x,-x\) are five coordinate values. In Section 7, the same alphabet has two “coordinate values.” Use **nonzero sign-pairs** for what \(k\) counts, and retain “coordinate values” for the actual numbers.
+
+   A coordinate triple and its grid are otherwise well defined, provided the zero triple remains excluded. Write
+   \[
+   G(V)=\{[a:b:c]:a,b,c\in V\cup\{0\},\ (a,b,c)\ne0\}.
+   \]
+   Specify one common orthonormal coordinate basis. Closure under negation is a chosen restriction on alphabets, not something required by complex projective geometry. Closure under conjugation is **not** required: the stated Hermitian orthogonality formula works without it.
+
+4. **ERROR — “On the second the grids are those of Section 3.”**  
+   Literally false after complex coordinates have been admitted. Section 3 restricts \(x\) to real \(x>1\); rung two also includes
+   \[
+   V=\{\pm1,\pm x\},\qquad x\in\mathbb C\setminus\{0,\pm1\}.
+   \]
+   Say “the same algebraic family, now allowing complex \(x\).” The qualification “in general 49 rays” is necessary: for example, \(x=i\) gives 31 distinct rays, as an exact enumeration confirms. This count alone says nothing about uncolourability.
+
+5. **SUGGESTION — “The grids are nested”; “every finite set of rays lies on some grid.”**  
+   Both facts are correct with minor explicit qualifications. The family is nested **under alphabet inclusion**, not totally ordered. To reach the next rung, add a fresh pair \(\{a,-a\}\), rather than a single value.
+
+   For the second fact, choose one nonzero representative of each ray, collect its **nonzero** coordinates, and adjoin their negatives. The instruction “take … all the coordinates” otherwise includes zero, contrary to the definition of \(V\). These repairs work equally over \(\mathbb R\) and \(\mathbb C\).
+
+6. **SUGGESTION — “For \(k\ge2\) write \(m(k)\) for the fewest rays …”; “\(m\) cannot rise.”**  
+   The definition and deductions are valid. There is **no empty-minimum gap**: although individual grids may contain no KS set, every rung \(k\ge2\) contains an enlargement of the Conway–Kochen grid. Thus the set of admissible cardinalities defining \(m(k)\) is nonempty.
+
+   Alphabet enlargement gives \(m(k+1)\le m(k)\). If \(N\) denotes the global minimum cardinality, every \(m(k)\ge N\); a set attaining \(N\) belongs to some grid, giving \(m(k_0)\le N\). Hence
+   \[
+   N=\min_{k\ge2}m(k).
+   \]
+   Include this short argument. Also replace “a rung is a class of grids, not of sets of rays”: grids themselves are sets of rays. The intended distinction is between generating grids and their subsets.
+
+7. **SUGGESTION — “This says exactly that no Kochen–Specker set … has fewer than 31 rays.”**  
+   The equivalence is exact, given the known 31-ray example and the two facts above. A smaller real or complex KS set would refute the conjecture by belonging to some rung. Conversely, if none exists, every rung minimum is 31.
+
+   **The conjecture is not vacuous.** It is a falsifiable mathematical assertion. As a claim about the global minimum, however, the ladder formulation is only a reformulation. Its additional content is an organisation of restricted searches by alphabet size, not an additional reason to expect 31.
+
+8. **SUGGESTION — “The ladder is finite for this purpose”; “the conjecture is the single statement \(m(61)=31\).”**  
+   The \(2n+1\) bound and the reduction to rung 61 are correct. Normalize each representative independently so that one coordinate is 1; collect the other coordinates into sign-pairs. There are at most \(1+2n\) such pairs. Padding the alphabet puts any counterexample with at most 30 rays on rung 61.
+
+   “Finite” here means a finite bound on alphabet size. It does **not** make the remaining collection of coordinate choices finite. Say this explicitly; otherwise a graduate reader may infer a finite enumeration that has not been supplied.
+
+9. **SUGGESTION — Section 7, “What is known is this.”**  
+   The table’s numerical assertions match the sources I could inspect, with the qualifications below.
+
+   | Row | Assessment |
+   |---|---|
+   | 1: none | Correct. I independently checked that the 13-ray grid is colourable. |
+   | 2: minimum 31, real or complex | Explicitly reported in Theorem 8 of the cited *Algebraic Landscape* preprint. |
+   | 3, real: minimum 31 | Explicitly reported in its Theorem 9. |
+   | 3, complex: not known | Consistent with the preprint’s stated open problem. |
+   | 4 and above: not known | I found no general determination; some particular grids are known. |
+   | Any rung: at least 24; real rays at least 25 | Supported by the cited lower-bound papers, with the scope distinction below. |
+
+   Replace “[Author]” with Michael Kernaghan and identify the version and theorem numbers. I verified that the [*Algebraic Landscape* preprint](https://arxiv.org/html/2603.16988v10) states the rung results; I have **not** independently audited its exhaustive classifications or computational certificates. Likewise, “not known” records the literature checked, not a provable absence of subsequent work.
+
+10. **SUGGESTION — Sources, “Kirchweger …; Li, Bright and Ganesh … for the lower bound 24.”**  
+    The bound 24 is correct for complex as well as real rays, but distinguish the contributions. Kirchweger–Peitl–Szeider formulate their embedding problem over real vectors. Li–Bright–Ganesh explicitly report the complex extension in Section 8. Cite the latter specifically for complex rays. [Kirchweger–Peitl–Szeider](https://arxiv.org/pdf/2306.10427), [Li–Bright–Ganesh](https://ijcai.org/proceedings/2024/0210.pdf).
+
+    The recent Li–Ganesh preprint does report a lower bound of 25 **for real rays**, in Theorem 2 under its stated computational trust assumptions. Identify it as a preprint; do not extend its result to complex rays. I checked the statement, not the certificate archive. [Li–Ganesh](https://arxiv.org/html/2611.35799v1).
+
+11. **GAP — “The rule is a prediction of quantum mechanics”; “The rule is unchanged.”**  
+    The spin-one justification is correct for real spatial directions: orthogonal squared-spin components commute, have eigenvalues \(0,\hbar^2\), and sum to \(2\hbar^2I\). The first quoted sentence should distinguish these contextual joint-outcome predictions from a simultaneous global assignment, which is the additional assumption being contradicted.
+
+    The extension to complex rays needs a physical bridge. For a complex ray represented by \(u\), introduce
+    \[
+    P_u=\frac{uu^\dagger}{u^\dagger u}.
+    \]
+    An orthogonal triad gives three mutually exclusive rank-one projectors summing to \(I\). Their outcomes obey exactly the colouring rule. General complex rays are not spatial spin directions. One paragraph suffices.
+
+12. **GAP — “What such a set excludes is exactly this: … agree in every triad …”**  
+    For assignments to **all** rays, agreement in every triad implies the orthogonal-pair condition by completing each pair. For a finite set, agreement only in its contained triads does not. The sentence therefore needs either an explicitly global scope or “agree with both parts of the rule.”
+
+    The excluded conjunction is deterministic, measurement-noncontextual assignments obeying the specified quantum constraints. The sentence does not exclude contextual predetermined values or all conceivable hidden-variable theories. Its existing qualifications largely express this; preserve them rather than replacing them with a broader slogan.
+
+13. **SUGGESTION — Section 5, “Here is the whole argument”; the supplied forcing table.**  
+    The argument works. I checked all seven rows, their required orthogonalities, and the final triad exactly at \(x=\sqrt2\). The two propagation rules, together with the stated exhaustive choices, suffice.
+
+    The symmetry reductions also work. In particular,
+    \[
+    S(a,b,c)=(-b,-a,c)
+    \]
+    fixes the rays chosen in rows 1 and 2 and exchanges the two choices at row 5. It exchanges the forced coloured rays in rows 3 and 4, preserving their assignments. Likewise,
+    \[
+    T(a,b,c)=(-a,-b,c)
+    \]
+    fixes the initial axis ray and exchanges the two choices at row 2. The remaining signed permutations carry the initial axis alternatives to one another.
+
+    Thus the table supplies the stabilizer checks missing from the prose’s bare appeal to symmetry. Replace “leaves every earlier choice in place” with “preserves the choices made before this branch.” It need not fix every earlier table entry individually.
+
+14. **SUGGESTION — “Among the 33 there are 72 orthogonal pairs and 16 triads”; “delete any one …”**  
+    These claims check out. Independent exact enumeration and Boolean constraint solving reproduce 33 rays, 72 pairs, 16 triads, uncolourability, and colourability after every single-ray deletion. The 49-ray grid at \(\sqrt3\) is also colourable.
+
+    Call the 33-ray set **critical**, and retain the distinction between criticality and minimum cardinality. Clarify that the table’s last column lists newly forced or relevant uncoloured rays, rather than necessarily every orthogonal neighbour.
+
+15. **ERROR — Credit, “The representation is due to Peres.”**  
+    The publication references are correct: Peres’s book contains the two cube drawings, their captions cross-reference one another, and the text attributes the 31-ray set to Conway and Kochen. It also confirms the coordinate alphabets \(0,\pm1,\pm2\) and \(0,\pm1,\pm\sqrt2\). [Peres, pp. 114 and 197–199](https://faculty.washington.edu/seattle/physics441/interpretations/Peres.pdf).
+
+    The attribution of the **idea** is incomplete. In his 1996 email reproduced in Appendix F of Trandafir–Cabello’s first version, Peres writes: “the idea of drawing them on the faces of a cube was given to me by Roger Penrose”. Credit Penrose for the suggestion and Peres for the published exposition. [Peres’s email, reproduced in Appendix F](https://arxiv.org/html/2501.11640v1#A6).
+
+16. **GAP — “What is added here is only the remark that the two drawings are one grid at two positions of a line.”**  
+    This implies an originality that the historical account does not support. The same Peres email describes obtaining his construction by replacing the cubic-lattice coordinate \(2\) with \(\sqrt2\). The underlying connection was therefore already explicit. The continuously variable presentation may be an expository choice, but should not be presented as discovery of the connection. [Appendix F](https://arxiv.org/html/2501.11640v1#A6).
+
+    Credit to Trandafir and Cabello for stating the 31-ray minimality conjecture is correct. [Their current paper](https://arxiv.org/html/2501.11640v3).
+
+17. **GAP — “The grid is harder to color at the special positions than elsewhere”; “Nothing known carries a result from one rung to the next.”**  
+    Both sentences overstate their intended points. At special real parameter values, additional constraints appear relative to the generic graph; they need not strictly reduce the valid colourings, and this does not order different special positions by difficulty. Say “additional orthogonality constraints can appear.”
+
+    The second sentence contradicts the already established propagation of upper bounds by nesting. What does not follow is propagation of a **lower bound** from one rung to the next.
+
+    Also, Section 6 poses a question already answered by the cited classification: for real \(x>1\), the only uncolourable grids are at \(x=\sqrt2\) and \(x=2\), with minima 33 and 31 respectively. State that answer before moving to the broader problem. [Theorem 8](https://arxiv.org/html/2603.16988v10).
+
+18. **UNVERIFIED — “The program … at [public repository]”; Figure 7’s count.**  
+    The repository placeholder prevents inspection of the claimed programs and their provenance. My independent checks above do not verify those programs. Supply a stable repository link and version.
+
+    The generic counts themselves can be explained without software: enumeration gives 145 rays on rung three, while the boundary crossings give
+    \[
+    \frac{6(7^2)-12(7)+8}{2}=109.
+    \]
+    I cannot check the omitted figure’s particular coordinates or plotted selection. The text should state the real generic assumptions \(1<x<y\) for that illustration.
+
+19. **SUGGESTION — Introduction and concluding exposition.**  
+    Cut “Its purpose is to be cited”; it supplies no mathematical information. Shorten “Everything else rests on this observation,” “We now have a machine with one dial,” “The question asks itself,” and the final “window” sentence. Repeated disclaimers about not proving the conjecture can become one sentence.
+
+    Spend the recovered space on three steps a graduate reader otherwise has to reconstruct: why the face crossings exhaust the two-value grid, why the complex extension uses projectors rather than spatial directions, and why branch symmetry must preserve prior assignments. A short coordinate specification of the Conway–Kochen subset would also make the central 31-ray example independently identifiable from the text.
+
+**Verdict: sound with corrections.** The colouring proof, nesting argument, global-minimum identity, conjecture equivalence, and rung-61 reduction survive scrutiny. The conjecture is substantive but the ladder supplies no independent argument for it. Corrections are required to the changing meaning of “coordinate value,” the identification of complex rung-two grids with Section 3, the finite-set formulation of the physical exclusion, and the historical attribution. The reported numerical bounds are supported by the cited sources, but their large computational certifications have not been independently audited here.
