@@ -1,8 +1,8 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,hmargin=1in,top=0.85in,bottom=0.95in]{geometry}
+\usepackage[letterpaper,margin=1in]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,array,fancyhdr}
 \usepackage[T1]{fontenc}
-\graphicspath{{../idea/figures/}}
+\graphicspath{{../idea/figures/}{figures/}}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -11,22 +11,31 @@
 \fancyfoot[R]{\footnotesize\thepage}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\footnotesize\texttt{ks\_cube\_brief.pdf}}\fancyfoot[R]{\footnotesize\thepage}}
 
-\setlength{\parskip}{0.42em}
+\setlength{\parskip}{0.7em}
 \setlength{\parindent}{0pt}
-\newcommand{\figcap}[2]{\parbox{#1}{\small #2}}
+\raggedbottom
 
-\title{\vspace{-2.2em}On the Smallest 3D Kochen--Specker Set\vspace{-0.6em}}
+% A numbered figure: \fig{label}{\includegraphics...}{caption}
+\newcounter{fig}
+\newcommand{\fig}[3]{\refstepcounter{fig}\label{#1}%
+  \begin{center}\vspace{0.3em}#2\\[0.6em]
+  \parbox{0.86\textwidth}{\small\textbf{Figure \thefig.} #3}\vspace{0.3em}\end{center}}
+
+\title{\vspace{-2em}On the Smallest 3D Kochen--Specker Set\vspace{-0.6em}}
 \author{Michael Kernaghan}
-\date{Draft, 12 December 2026 \quad\textperiodcentered\quad \texttt{ks\_cube\_brief.pdf}\vspace{-0.8em}}
+\date{Draft, 12 December 2026 \quad\textperiodcentered\quad \texttt{ks\_cube\_brief.pdf}\vspace{-0.6em}}
 
 \begin{document}
 \maketitle
 
 The smallest Kochen--Specker set in three dimensions is not known.  This note sets out one
-idea for finding it.  Draw the rays as points on the faces of a cube, where they fall on a grid
-of lines.  Then slide the lines and see which rays become orthogonal.  Two longer papers,
-listed at the end, work in this way, and this note is an introduction to them.  It has no
-theorem and no new result, and every number in it is taken from those papers.
+idea for finding it.
+
+Draw the rays as points on the faces of a cube, where they fall on a grid of lines.  Then
+slide the lines and see which rays become orthogonal.
+
+Two longer papers, listed at the end, work in this way, and this note is an introduction to
+them.  It has no theorem and no new result.  Every number in it is taken from those papers.
 
 \section*{1. The problem}
 
@@ -39,84 +48,143 @@ In every triad exactly one ray is \emph{colored}.  Two orthogonal rays are never
 
 The rule comes from quantum mechanics.  For a particle of spin one, the squares of the spin
 along the three rays of a triad can be measured together, and exactly one of them is zero.
-Color that ray.  If the particle carried these values before it was measured, and the value
-along a ray did not depend on which other rays were measured with it, then every ray in space
-could be colored in agreement with the rule.
+Color that ray.
+
+Suppose the particle carried these values before it was measured, and the value along a ray
+did not depend on which other rays were measured with it.  Then every ray in space could be
+colored in agreement with the rule.
 
 Kochen and Specker showed in 1967 that this cannot be done, and that a finite set of rays is
-enough to show it.  A finite set that cannot be colored is a \emph{Kochen--Specker set}.  Theirs
-had 117 rays.  The smallest known in three dimensions, found by Conway and Kochen, has~31.
-
-A smallest Kochen--Specker set exists.  The sizes of such sets are whole numbers, so once one
-set exists there is a least size.  Not even that one set has to be constructed: Hrushovski and
-Pitowsky point out that the theorem follows from Gleason's theorem and logical compactness, an
-argument that yields a finite set without exhibiting one.  What is not known is the least size.
-Computer searches show that no set has fewer than 24 rays, or fewer than 25 if the rays are
-real.  So the least size lies between 24 and 31, and for real rays between 25 and~31.  For each
-size in that range the question is finite in principle: it is a statement in the algebra of
-the real numbers, and Tarski showed that such statements can be decided by a procedure.  In
-practice it is out of reach.  That is the problem.
-
-\section*{2. The picture}
-
-Put $O$ at the centre of a cube.  Each ray leaves the cube at a point $P$ and at the opposite
-point~$P'$, and either point names the ray.  So a set of rays, which is hard to draw, becomes a
-set of points on the faces of a cube, which is easy to draw.  The coordinates of the ray can be
-read off the face.  A common factor does not matter: $(1,0,1)$ and $(x,0,x)$ are the same ray.
-
-Peres drew his own Kochen--Specker set of 33 rays this way, and the 31 rays of Conway and
-Kochen as well.  The idea of the drawing was given to him by Roger Penrose.  In both drawings
-the points lie where five lines in one direction cross five lines in the other.  In the first
-drawing the lines sit at $0$, $\pm1$ and $\pm\sqrt2$.  In the second they sit at $0$, $\pm1$
-and~$\pm2$.
+enough to show it.  A finite set that cannot be colored is a \emph{Kochen--Specker set}.
 
 \begin{center}
-\begin{minipage}[c]{0.34\textwidth}\centering
-\includegraphics[width=0.7\textwidth]{fig1_ray.pdf}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.6\textwidth}\centering
-\includegraphics[width=0.74\textwidth]{fig3_face.pdf}
-\end{minipage}\\[0.5em]
-\figcap{0.94\textwidth}{\textbf{Figure 1.} Left: a ray through the centre $O$ of a cube leaves
-it at $P$ and at the opposite point~$P'$.  Right: one face of the cube, seen square-on, with
-lines at $0$, $\pm1$, $\pm x$.  Each of the 25 crossings names a ray; five are labelled.  A bar
-is a minus sign.}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Kochen and Specker, 1967 & 117 rays \\
+Peres & 33 rays \\
+Conway and Kochen, the smallest known & 31 rays \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{A smallest set exists.}  The sizes of Kochen--Specker sets are whole numbers, so once
+one set exists there is a least size.  Not even that one set has to be constructed: Hrushovski
+and Pitowsky point out that the theorem follows from Gleason's theorem and logical
+compactness, an argument that yields a finite set without exhibiting one.
+
+\textbf{Its size is not known.}  Computer searches show that no set has fewer than 24 rays, or
+fewer than 25 if the rays are real.  So the least size lies between 24 and~31, and for real
+rays between 25 and~31.
+
+For each size in that range the question is finite in principle.  It is a statement in the
+algebra of the real numbers, and Tarski showed that such statements can be decided by a
+procedure.  In practice it is out of reach.  That is the problem.
+
+\section*{2. Rays as points on a cube}
+
+Put $O$ at the centre of a cube.  Each ray leaves the cube at a point $P$ and at the opposite
+point~$P'$.  Either point names the ray.
+
+\fig{f:ray}{\includegraphics[width=0.3\textwidth]{fig1_ray.pdf}}{A ray through the centre $O$
+of a cube leaves it at $P$ and at the opposite point~$P'$.}
+
+So a set of rays, which is hard to draw, becomes a set of points on the faces of a cube, which
+is easy to draw.
+
+The coordinates of a ray can be read off the face.  A common factor does not matter: $(1,0,1)$
+and $(x,0,x)$ are the same ray.  Here is a triad, colored by the rule.
+
+\fig{f:rule}{\includegraphics[width=0.3\textwidth]{fig2_rule.pdf}}{A triad: the three axes.
+One ray is colored (filled point) and two are not (open points).  A bar is a minus sign, and
+$(0,\bar1,0)$ names the same ray as $(0,1,0)$.}
+
+\textbf{Two drawings.}  Peres drew his 33 rays in this way, and the 31 rays of Conway and
+Kochen as well.  The idea of the drawing was given to him by Roger Penrose.
+
+\fig{f:two}{\includegraphics[width=0.66\textwidth]{two_drawings.pdf}}{The
+two drawings.  Left: the 33 rays of Peres.  Right: the 31 rays of Conway and Kochen.  The
+filled points are the rays of each set.}
+
+In both drawings the points lie where five lines in one direction cross five lines in the
+other.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Drawing & The lines sit at \\
+\midrule
+Peres, 33 rays & $0$, $\pm1$, $\pm\sqrt2$ \\
+Conway and Kochen, 31 rays & $0$, $\pm1$, $\pm2$ \\
+\bottomrule
+\end{tabular}
 \end{center}
 
 \section*{3. One line that slides}
 
-The two drawings are \emph{the same grid}, except for the position of one pair of lines.  Call
-that position~$x$, with $x>1$.  The numbers $0,\pm1,\pm x$ at which the lines sit are the
-\emph{coordinate values}.  A triple of coordinate values, not all zero, such as $(x,1,\bar1)$,
-is a \emph{coordinate triple}.  It names a ray, and the \emph{grid} is the set of rays so named.
-Counting opposite points once, the crossings on the six faces are 49 rays.
+The two drawings of Figure~\ref{f:two} are \emph{the same grid}, except for the position of
+one pair of lines.  Call that position~$x$, with $x>1$.
 
-The 49 triples are the same for every~$x$.  What changes with $x$ is which rays are orthogonal.
-Two real rays are orthogonal when the products of their coordinates add up to zero.  For
-example,
-\[
-(x,1,1)\cdot(x,\bar1,\bar1)=x^2-2
-\qquad\text{and}\qquad
-(1,\bar1,1)\cdot(x,1,\bar1)=x-2 .
-\]
-The first pair is orthogonal only at $x=\sqrt2$, and the second only at $x=2$.  Some pairs,
-such as the three axes, are orthogonal wherever the line sits.
+\fig{f:face}{\includegraphics[width=0.54\textwidth]{fig3_face.pdf}}{One face of the cube, seen
+square-on, with lines at $0$, $\pm1$, $\pm x$.  Each of the 25 crossings names a ray; five are
+labelled.}
 
-The rule bears only on orthogonal rays.  So the grid is harder to color at the special
-positions, where more pairs are orthogonal.  At $x=\sqrt2$ the grid holds the 33 rays of
-Peres.  At $x=2$ it holds the 31 rays of Conway and Kochen.  At $x=\sqrt3$ all 49 rays can be
-colored.
+Three terms are used from here on, and in the longer papers.
 
 \begin{center}
-\includegraphics[width=0.62\textwidth]{fig6_triptych.pdf}\\[0.4em]
-\figcap{0.9\textwidth}{\textbf{Figure 2.} The same grid at three positions of the sliding
-line.  Filled points: the 33 rays of Peres at $x=\sqrt2$ and the 31 rays of Conway and Kochen at
-$x=2$.  At $x=\sqrt3$ all 49 rays can be colored.}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
+\toprule
+\emph{Coordinate values} & The numbers at which the lines sit: $0$, $\pm1$, $\pm x$. \\[0.3em]
+\emph{Coordinate triple} & A triple of coordinate values, not all zero, such as $(x,1,\bar1)$.
+It names a ray. \\[0.3em]
+\emph{Grid} & The set of rays named by the coordinate triples.  Counting opposite points once,
+the crossings on the six faces are 49 rays. \\
+\bottomrule
+\end{tabular}
 \end{center}
 
-The picture shows where the rays are.  It does not show which are orthogonal; that has to be
-computed.  What the picture gives is the plan of the search.  The two best-known sets are two
-settings of one dial, and the dial has other settings.  The question is:
+The 49 triples are the same for every~$x$.  What changes with $x$ is \emph{which rays are
+orthogonal}.
+
+Two real rays are orthogonal when the products of their coordinates add up to zero.  Here are
+two pairs.
+\[
+(x,1,1)\cdot(x,\bar1,\bar1)=x^2-2
+\qquad\qquad
+(1,\bar1,1)\cdot(x,1,\bar1)=x-2
+\]
+The first pair is orthogonal only at $x=\sqrt2$.  The second is orthogonal only at $x=2$.
+
+\fig{f:slide}{\includegraphics[width=0.9\textwidth]{fig4_slide.pdf}}{One face (first coordinate
+equal to $x$) for three positions of the inner lines.  Squares: the rays $(x,1,1)$ and
+$(x,\bar1,\bar1)$.  Triangles: the rays $(1,\bar1,1)$, at the corner, and $(x,1,\bar1)$.  The
+squares are orthogonal only in the first panel and the triangles only in the third.  At
+$x=\sqrt3$ neither pair is.}
+
+Some pairs, such as the three axes, are orthogonal wherever the line sits.
+
+The rule bears only on orthogonal rays.  So the grid is harder to color at the special
+positions, where more pairs are orthogonal.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Position of the line & What the grid of 49 rays holds \\
+\midrule
+$x=\sqrt2$ & the 33 rays of Peres, which cannot be colored \\
+$x=2$ & the 31 rays of Conway and Kochen, which cannot be colored \\
+$x=\sqrt3$ & nothing of the kind: all 49 rays can be colored \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\fig{f:three}{\includegraphics[width=0.31\textwidth]{cube_sqrt3.pdf}}{The
+same grid at $x=\sqrt3$.  All 49 rays can be colored, so no point is filled.}
+
+\textbf{What the picture gives.}  The picture shows where the rays are.  It does not show
+which are orthogonal; that has to be computed.
+
+What it gives is the plan of the search.  The two best-known sets are two settings of one
+dial, and the dial has other settings.  The question is:
 
 \begin{quote}
 For which positions of the lines can the grid not be colored, and how few of its rays are then
@@ -125,16 +193,27 @@ needed?
 
 \section*{4. More lines: the ladder}
 
-Nothing confines the question to five lines.  More lines can be drawn, and a position may be a
-complex number, although the cube can then no longer be drawn.  Count a pair of lines at $\pm
-v$ as one \emph{position}.  The grid above has two positions, $1$ and~$x$.  The grids with $k$
-positions form the \emph{$k$-th rung}.
+Nothing confines the question to five lines.  More lines can be drawn.  A position may also be
+a complex number, although the cube can then no longer be drawn.
 
-Two facts make the rungs a ladder.  First, the grids are nested: adding a position to a grid
-gives a larger grid that contains it, so a Kochen--Specker set on one rung lies on every higher
-rung too.  Second, every finite set of rays lies on some grid: take as positions all the
-coordinates of its rays.  So the search for the smallest Kochen--Specker set is a search up the
-ladder, and nothing is left out.
+Count a pair of lines at $\pm v$ as one \emph{position}.  The grid above has two positions,
+$1$ and~$x$.  The grids with $k$ positions form the \emph{$k$-th rung}.
+
+\fig{f:ladder}{\includegraphics[width=0.78\textwidth]{fig7_ladder.pdf}}{Three rungs.  One face
+of each cube is shown, with lines at the coordinate values; the number of rays is that of the
+grid.  On the first two rungs the points where the lines cross are all the rays of the grid.
+On the third they are 109 of the 145.}
+
+Two facts make the rungs a ladder.
+
+\textbf{The grids are nested.}  Adding a position to a grid gives a larger grid that contains
+it.  So a Kochen--Specker set on one rung lies on every higher rung too.
+
+\textbf{Every finite set of rays lies on some grid.}  Take as positions all the coordinates of
+its rays.
+
+So the search for the smallest Kochen--Specker set is a search up the ladder, and nothing is
+left out.
 
 For $k\ge2$ write $m(k)$ for the fewest rays of a Kochen--Specker set on any grid of the $k$-th
 rung.  The grid with lines at $0,\pm1,\pm2$ gives $m(2)\le31$, and $m$ cannot rise as $k$ grows.
@@ -145,7 +224,9 @@ rung.  The grid with lines at $0,\pm1,\pm2$ gives $m(2)\le31$, and $m$ cannot ri
 
 This says exactly that no Kochen--Specker set in three dimensions has fewer than 31 rays.  That
 conjecture is not new; it is stated by Trandafir and Cabello.  The ladder adds no argument for
-it.  It is a way of ordering the search, one rung at a time.  What is known is this.
+it.  It is a way of ordering the search, one rung at a time.
+
+What is known is this.
 
 \begin{center}
 \begin{tabular}{@{}ll@{}}
@@ -162,28 +243,36 @@ any rung & at least 24, and at least 25 if the rays are real \\
 \end{center}
 
 A set of 30 rays or fewer lies on the 61st rung at the latest, so the ladder is finite for this
-purpose.  But nothing known carries a result from one rung to the next, and each rung has more
-free positions than the last.  The table is evidence, not proof.
+purpose.
+
+But nothing known carries a result from one rung to the next, and each rung has more free
+positions than the last.  The table is evidence, not proof.
 
 \section*{5. Where to read more}
 
-{\small
-
 \textbf{The longer note.} M.~Kernaghan, ``Visualizing 3D Kochen--Specker''
-(\texttt{visualizing\_3d\_ks.pdf}, nine pages).  It
-takes the same steps more slowly, gives the whole argument that the 33 rays of Peres cannot be
-colored, and gives the credits and the sources in full.
+(\texttt{visualizing\_3d\_ks.pdf}, nine pages).  It takes the same steps more slowly, gives the
+whole argument that the 33 rays of Peres cannot be colored, and gives the credits and the
+sources in full.
 
 \textbf{The paper.} M.~Kernaghan, ``The Algebraic Landscape of Kochen--Specker Sets in Dimension
-Three,'' arXiv:2603.16988.  It reports the searches behind rows 1 to 3 of the table.
+Three,'' arXiv:2603.16988.  It reports the searches behind rows 1 to 3 of the last table.
 
-\textbf{Other sources.} E.~Hrushovski and I.~Pitowsky, arXiv:quant-ph/0307139, for Gleason's theorem
-and compactness.  A.~Peres, \textit{Quantum Theory: Concepts and Methods} (Kluwer, 1993),
-Fig.~7.2 and Plate~II, for the two cube drawings.  S.~Trandafir and A.~Cabello, \textit{Phys.\
-Rev.\ A} \textbf{111}, 052204 (2025), arXiv:2501.11640, for the conjecture and for Peres's
-letter on Penrose.  M.~Kirchweger, T.~Peitl and S.~Szeider, \textit{Proc.\ IJCAI-23}, and Z.~Li, C.~Bright
-and V.~Ganesh, \textit{Proc.\ IJCAI-24}, for the lower bound 24; Z.~Li and V.~Ganesh,
-arXiv:2611.35799, for the lower bound 25.
+\textbf{Other sources.}
+
+{\small\setlength{\parskip}{0.25em}
+E.~Hrushovski and I.~Pitowsky, arXiv:quant-ph/0307139, for Gleason's theorem and compactness.
+
+A.~Peres, \textit{Quantum Theory: Concepts and Methods} (Kluwer, 1993), Fig.~7.2 and Plate~II,
+for the two cube drawings.
+
+S.~Trandafir and A.~Cabello, \textit{Phys.\ Rev.\ A} \textbf{111}, 052204 (2025),
+arXiv:2501.11640, for the conjecture and for Peres's letter on Penrose.
+
+M.~Kirchweger, T.~Peitl and S.~Szeider, \textit{Proc.\ IJCAI-23}, and Z.~Li, C.~Bright and
+V.~Ganesh, \textit{Proc.\ IJCAI-24}, for the lower bound 24.
+
+Z.~Li and V.~Ganesh, arXiv:2611.35799, for the lower bound 25.
 
 }
 
