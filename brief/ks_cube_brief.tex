@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=1in,top=0.85in,bottom=0.95in]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,array,fancyhdr}
 \usepackage[T1]{fontenc}
 \graphicspath{{../idea/figures/}}
@@ -11,7 +11,7 @@
 \fancyfoot[R]{\footnotesize\thepage}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\footnotesize\texttt{ks\_cube\_brief.pdf}}\fancyfoot[R]{\footnotesize\thepage}}
 
-\setlength{\parskip}{0.5em}
+\setlength{\parskip}{0.42em}
 \setlength{\parindent}{0pt}
 \newcommand{\figcap}[2]{\parbox{#1}{\small #2}}
 
@@ -46,8 +46,16 @@ could be colored in agreement with the rule.
 Kochen and Specker showed in 1967 that this cannot be done, and that a finite set of rays is
 enough to show it.  A finite set that cannot be colored is a \emph{Kochen--Specker set}.  Theirs
 had 117 rays.  The smallest known in three dimensions, found by Conway and Kochen, has~31.
-Computer searches show that none has fewer than 24 rays, or fewer than 25 if the rays are real.
-Whether 31 is the smallest is not known.  That is the problem.
+
+A smallest Kochen--Specker set exists.  The sizes of such sets are whole numbers, so once one
+set exists there is a least size.  Not even that one set has to be constructed: Hrushovski and
+Pitowsky point out that the theorem follows from Gleason's theorem and logical compactness, an
+argument that yields a finite set without exhibiting one.  What is not known is the least size.
+Computer searches show that no set has fewer than 24 rays, or fewer than 25 if the rays are
+real.  So the least size lies between 24 and 31, and for real rays between 25 and~31.  For each
+size in that range the question is finite in principle: it is a statement in the algebra of
+the real numbers, and Tarski showed that such statements can be decided by a procedure.  In
+practice it is out of reach.  That is the problem.
 
 \section*{2. The picture}
 
@@ -64,10 +72,10 @@ and~$\pm2$.
 
 \begin{center}
 \begin{minipage}[c]{0.34\textwidth}\centering
-\includegraphics[width=0.8\textwidth]{fig1_ray.pdf}
+\includegraphics[width=0.7\textwidth]{fig1_ray.pdf}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.6\textwidth}\centering
-\includegraphics[width=0.84\textwidth]{fig3_face.pdf}
+\includegraphics[width=0.74\textwidth]{fig3_face.pdf}
 \end{minipage}\\[0.5em]
 \figcap{0.94\textwidth}{\textbf{Figure 1.} Left: a ray through the centre $O$ of a cube leaves
 it at $P$ and at the opposite point~$P'$.  Right: one face of the cube, seen square-on, with
@@ -100,7 +108,7 @@ Peres.  At $x=2$ it holds the 31 rays of Conway and Kochen.  At $x=\sqrt3$ all 4
 colored.
 
 \begin{center}
-\includegraphics[width=0.68\textwidth]{fig6_triptych.pdf}\\[0.4em]
+\includegraphics[width=0.62\textwidth]{fig6_triptych.pdf}\\[0.4em]
 \figcap{0.9\textwidth}{\textbf{Figure 2.} The same grid at three positions of the sliding
 line.  Filled points: the 33 rays of Peres at $x=\sqrt2$ and the 31 rays of Conway and Kochen at
 $x=2$.  At $x=\sqrt3$ all 49 rays can be colored.}
@@ -169,7 +177,8 @@ colored, and gives the credits and the sources in full.
 \textbf{The paper.} M.~Kernaghan, ``The Algebraic Landscape of Kochen--Specker Sets in Dimension
 Three,'' arXiv:2603.16988.  It reports the searches behind rows 1 to 3 of the table.
 
-\textbf{Other sources.} A.~Peres, \textit{Quantum Theory: Concepts and Methods} (Kluwer, 1993),
+\textbf{Other sources.} E.~Hrushovski and I.~Pitowsky, arXiv:quant-ph/0307139, for Gleason's theorem
+and compactness.  A.~Peres, \textit{Quantum Theory: Concepts and Methods} (Kluwer, 1993),
 Fig.~7.2 and Plate~II, for the two cube drawings.  S.~Trandafir and A.~Cabello, \textit{Phys.\
 Rev.\ A} \textbf{111}, 052204 (2025), arXiv:2501.11640, for the conjecture and for Peres's
 letter on Penrose.  M.~Kirchweger, T.~Peitl and S.~Szeider, \textit{Proc.\ IJCAI-23}, and Z.~Li, C.~Bright
