@@ -18,12 +18,12 @@
 % A numbered figure: \fig{label}{\includegraphics...}{caption}
 \newcounter{fig}
 \newcommand{\fig}[3]{\refstepcounter{fig}\label{#1}%
-  \begin{center}\vspace{0.3em}#2\\[0.6em]
-  \parbox{0.86\textwidth}{\small\textbf{Figure \thefig.} #3}\vspace{0.3em}\end{center}}
+  \begin{center}\begin{minipage}{\textwidth}\centering\vspace{0.3em}#2\\[0.6em]
+  \parbox{0.86\textwidth}{\small\textbf{Figure \thefig.} #3}\vspace{0.3em}\end{minipage}\end{center}}
 
 \title{\vspace{-2em}On the Smallest 3D Kochen--Specker Set\vspace{-0.6em}}
 \author{Michael Kernaghan}
-\date{Draft, 12 December 2026 \quad\textperiodcentered\quad \texttt{ks\_cube\_brief.pdf}\vspace{-0.6em}}
+\date{Draft, 13 December 2026 \quad\textperiodcentered\quad \texttt{ks\_cube\_brief.pdf}\vspace{-0.6em}}
 
 \begin{document}
 \maketitle
@@ -35,7 +35,8 @@ Draw the rays as points on the faces of a cube, where they fall on a grid of lin
 slide the lines and see which rays become orthogonal.
 
 Two longer papers, listed at the end, work in this way, and this note is an introduction to
-them.  It has no theorem and no new result.  Every number in it is taken from those papers.
+them.  It has no theorem and no new result.  Its numbers are taken from those papers and from
+the sources listed at the end.
 
 \section*{1. The problem}
 
@@ -57,6 +58,9 @@ colored in agreement with the rule.
 Kochen and Specker showed in 1967 that this cannot be done, and that a finite set of rays is
 enough to show it.  A finite set that cannot be colored is a \emph{Kochen--Specker set}.
 
+For a finite set, the rule applies to the orthogonal pairs and the triads found within the set,
+and to no others.
+
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 \toprule
@@ -76,9 +80,10 @@ compactness, an argument that yields a finite set without exhibiting one.
 fewer than 25 if the rays are real.  So the least size lies between 24 and~31, and for real
 rays between 25 and~31.
 
-For each size in that range the question is finite in principle.  It is a statement in the
-algebra of the real numbers, and Tarski showed that such statements can be decided by a
-procedure.  In practice it is out of reach.  That is the problem.
+For each size the question can be decided in principle.  Whether a set of $n$ rays exists is a
+statement in the first-order algebra of the real numbers (a complex coordinate counts as two
+real ones), and Tarski showed that such statements can be decided by a procedure.  In practice
+the procedure is out of reach for the sizes still open.  That is the problem.
 
 \section*{2. Rays as points on a cube}
 
@@ -125,8 +130,8 @@ The two drawings of Figure~\ref{f:two} are \emph{the same grid}, except for the 
 one pair of lines.  Call that position~$x$, with $x>1$.
 
 \fig{f:face}{\includegraphics[width=0.54\textwidth]{fig3_face.pdf}}{One face of the cube, seen
-square-on, with lines at $0$, $\pm1$, $\pm x$.  Each of the 25 crossings names a ray; five are
-labelled.}
+square-on, with lines at $0$, $\pm1$, $\pm x$.  Each of the 25 crossings names a ray; the five
+filled here are labelled.}
 
 Three terms are used from here on, and in the longer papers.
 
@@ -142,8 +147,8 @@ the crossings on the six faces are 49 rays. \\
 \end{tabular}
 \end{center}
 
-The 49 triples are the same for every~$x$.  What changes with $x$ is \emph{which rays are
-orthogonal}.
+The 49 triples are the same for every~$x$: they are expressions in~$x$, and it is the
+expressions that stay the same.  What changes with $x$ is \emph{which rays are orthogonal}.
 
 Two real rays are orthogonal when the products of their coordinates add up to zero.  Here are
 two pairs.
@@ -162,8 +167,8 @@ $x=\sqrt3$ neither pair is.}
 
 Some pairs, such as the three axes, are orthogonal wherever the line sits.
 
-The rule bears only on orthogonal rays.  So the grid is harder to color at the special
-positions, where more pairs are orthogonal.
+The rule bears only on orthogonal rays.  So it is at the special positions, where more pairs
+are orthogonal, that coloring can fail.
 
 \begin{center}
 \begin{tabular}{@{}ll@{}}
@@ -178,7 +183,8 @@ $x=\sqrt3$ & nothing of the kind: all 49 rays can be colored \\
 \end{center}
 
 \fig{f:three}{\includegraphics[width=0.31\textwidth]{cube_sqrt3.pdf}}{The
-same grid at $x=\sqrt3$.  All 49 rays can be colored, so no point is filled.}
+same grid at $x=\sqrt3$.  All 49 rays can be colored, so the grid holds no Kochen--Specker
+set.  There is no set to mark as in Figure~\ref{f:two}, and every point is left open.}
 
 \textbf{What the picture gives.}  The picture shows where the rays are.  It does not show
 which are orthogonal; that has to be computed.
@@ -196,18 +202,21 @@ needed?
 Nothing confines the question to five lines.  More lines can be drawn.  A position may also be
 a complex number, although the cube can then no longer be drawn.
 
+A ray with complex coordinates is a triple of complex numbers, not all zero, taken up to a
+nonzero complex factor.  Two such rays $u$, $v$ are orthogonal when
+$\bar u_1v_1+\bar u_2v_2+\bar u_3v_3=0$.  The rule is unchanged.
+
 Count a pair of lines at $\pm v$ as one \emph{position}.  The grid above has two positions,
 $1$ and~$x$.  The grids with $k$ positions form the \emph{$k$-th rung}.
 
 \fig{f:ladder}{\includegraphics[width=0.78\textwidth]{fig7_ladder.pdf}}{Three rungs.  One face
 of each cube is shown, with lines at the coordinate values; the number of rays is that of the
-grid.  On the first two rungs the points where the lines cross are all the rays of the grid.
-On the third they are 109 of the 145.}
+whole grid, for positions in general.  On the first two rungs the points where the lines
+cross, on all six faces, are all the rays of the grid.  On the third they are 109 of the 145.}
 
 Two facts make the rungs a ladder.
 
-\textbf{The grids are nested.}  Adding a position to a grid gives a larger grid that contains
-it.  So a Kochen--Specker set on one rung lies on every higher rung too.
+\textbf{The grids are nested.}  Adding a position to a grid gives a grid that contains it.  So a Kochen--Specker set on one rung lies on every higher rung too.
 
 \textbf{Every finite set of rays lies on some grid.}  Take as positions all the coordinates of
 its rays.
@@ -242,11 +251,13 @@ any rung & at least 24, and at least 25 if the rays are real \\
 \end{tabular}
 \end{center}
 
-A set of 30 rays or fewer lies on the 61st rung at the latest, so the ladder is finite for this
-purpose.
+The ladder is finite for this purpose.  Scale each ray of a set of $n$ rays so that one of its
+coordinates is~$1$.  Its other two coordinates add at most two positions, so the set lies on a
+grid with at most $2n+1$ positions.  A set of 30 rays or fewer therefore lies on the 61st rung
+at the latest.
 
-But nothing known carries a result from one rung to the next, and each rung has more free
-positions than the last.  The table is evidence, not proof.
+But nothing known carries a lower bound from one rung to the next, and each rung has more free
+positions than the last.  The table is evidence for the conjecture, not proof.
 
 \section*{5. Where to read more}
 
