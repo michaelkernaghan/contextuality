@@ -1,0 +1,6 @@
+# Qiskit circuits only. Kept apart from the repo-root requirements.txt,
+# which is the mkdocs site build.
+qiskit>=2.6
+qiskit-aer>=0.18
+qiskit-ibm-runtime>=0.52
+numpy>=2.0
